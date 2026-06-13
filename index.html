@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Registration Form</title>
+</head>
+<body>
+
+<h2>Student Registration Form</h2>
+
+<form id="myForm">
+
+  Name: <input type="text" id="name"><br><br>
+
+  Email: <input type="email" id="email"><br><br>
+
+  Age: <input type="number" id="age"><br><br>
+
+  <button type="submit">Submit</button>
+
+</form>
+
+<p id="msg"></p>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+  let age = document.getElementById("age").value;
+
+  if(name == "" || email == "" || age == ""){
+    document.getElementById("msg").innerText = "❌ Please fill all fields";
+  }
+  else if(age < 18 || age > 45){
+    document.getElementById("msg").innerText = "❌ Age must be 18-45";
+  }
+  else{
+    document.getElementById("msg").innerText = "✅ Form Submitted Successfully!";
+  }
+
+});
+</script>
+
+</body>
+</html>
